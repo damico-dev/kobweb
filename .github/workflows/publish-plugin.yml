@@ -1,0 +1,48 @@
+name: Publish patched application plugin
+
+# Publishes only com.varabyte.kobweb.application, to the Maven repository on this fork's GitHub Pages.
+on:
+  push:
+    branches: ["*-ktor-*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages
+
+env:
+  GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4g"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: maven
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      - run: ./gradlew :backend:server:test :tools:gradle-plugins:application:check
+      # A published version never changes: to publish again, change the version.
+      - name: Refuse to overwrite a published version
+        run: |
+          version="$(sed -n 's/^kobweb-framework = "\(.*\)"/\1/p' gradle/libs.versions.toml)-ktor-$(sed -n 's/^ktor = "\(.*\)"/\1/p' gradle/libs.versions.toml)"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          if [[ -e maven/com/varabyte/kobweb/gradle/application/$version ]]; then
+            echo "::error::$version is already published"; exit 1
+          fi
+      - run: ./gradlew :tools:gradle-plugins:application:publishToMavenLocal -Dmaven.repo.local="$GITHUB_WORKSPACE/maven"
+      - name: Push to gh-pages
+        working-directory: maven
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add com
+          git commit -m "Publish $VERSION"
+          git push

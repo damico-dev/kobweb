@@ -32,7 +32,6 @@ internal fun PublishingExtension.addVarabyteArtifact(
             }
 
             publishToMavenCentral(automaticRelease = true)
-            signAllPublications()
 
             pom {
                 val githubPath = "https://github.com/varabyte/kobweb"

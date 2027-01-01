@@ -7,7 +7,8 @@ plugins {
 }
 
 group = "com.varabyte.kobweb.gradle"
-version = libs.versions.kobweb.framework.get()
+// Only this plugin differs from upstream (it embeds server.jar), so every other module resolves to the official release.
+version = "${libs.versions.kobweb.framework.get()}-ktor-${libs.versions.ktor.get()}"
 
 dependencies {
     // Get access to Kotlin multiplatform source sets
