@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.varabyte.kobweb.application</groupId>
+  <artifactId>com.varabyte.kobweb.application.gradle.plugin</artifactId>
+  <version>0.26.0-ktor-3.6.3</version>
+  <packaging>pom</packaging>
+  <name>Kobweb Application Plugin</name>
+  <description>Generates boilerplate for a Kobweb application.</description>
+  <url>https://github.com/varabyte/kobweb</url>
+  <licenses>
+    <license>
+      <name>Apache-2.0</name>
+      <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>
+    </license>
+  </licenses>
+  <developers>
+    <developer>
+      <id>bitspittle</id>
+      <name>David Herman</name>
+      <email>bitspittle@gmail.com</email>
+      <url>https://github.com/bitspittle</url>
+    </developer>
+    <developer>
+      <id>dennistsar</id>
+      <name>Dennis Tsar</name>
+      <url>https://github.com/dennistsar</url>
+    </developer>
+  </developers>
+  <scm>
+    <connection>scm:git:https://github.com/varabyte/kobweb.git</connection>
+    <developerConnection>scm:git:https://github.com/varabyte/kobweb.git</developerConnection>
+    <url>https://github.com/varabyte/kobweb</url>
+  </scm>
+  <dependencies>
+    <dependency>
+      <groupId>com.varabyte.kobweb.gradle</groupId>
+      <artifactId>application</artifactId>
+      <version>0.26.0-ktor-3.6.3</version>
+    </dependency>
+  </dependencies>
+</project>
